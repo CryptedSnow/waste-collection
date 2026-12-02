@@ -56,6 +56,7 @@ class DepositoResiduoResource extends Resource
                     ->extraInputAttributes(['style' => 'text-transform: uppercase'])
                     ->dehydrateStateUsing(fn ($state) => strtoupper($state))
                     ->rules([new UniqueValueTable('cnpj', ['empresas'])])
+                    ->helperText('Exemplo: 12.345.678/0001-95 ou 12.ABC.345/01DE-35')
                     ->unique(ignoreRecord: true),
                 Cep::make('cep')
                     ->label('CEP')
