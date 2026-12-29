@@ -117,4 +117,12 @@ class Coleta extends Model
             };
         });
     }
+
+    public function beforeActivityLogged(Activity $activity, string $eventName): void
+    {
+        $activity->properties = collect($activity->properties)->merge([
+            'empresa_id' => $this->empresa_id,
+            'empresa' => $this->empresa?->nome,
+        ]);
+    }
 }

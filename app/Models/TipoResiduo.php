@@ -15,7 +15,6 @@ class TipoResiduo extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'uuid',
-        'empresa_id',
         'descricao',
     ];
 

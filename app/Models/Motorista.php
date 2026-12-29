@@ -15,7 +15,6 @@ class Motorista extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'uuid',
-        'empresa_id',
         'nome',
         'cnh',
         'categoria',

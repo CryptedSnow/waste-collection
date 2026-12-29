@@ -15,7 +15,6 @@ class Veiculo extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'uuid',
-        'empresa_id',
         'placa_veiculo',
         'modelo',
         'status',

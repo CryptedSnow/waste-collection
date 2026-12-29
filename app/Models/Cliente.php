@@ -15,7 +15,6 @@ class Cliente extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'uuid',
-        'empresa_id',
         'nome',
         'cpf',
         'email',

@@ -15,7 +15,6 @@ class LocalColeta extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'uuid',
-        'empresa_id',
         'cliente_id',
         'cep',
         'uf',

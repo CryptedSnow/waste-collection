@@ -21,11 +21,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Schemas\Components\Utilities\Set;
-use Leandrocfe\FilamentPtbrFormFields\PhoneNumber;
-use Leandrocfe\FilamentPtbrFormFields\Document;
+use Leandrocfe\FilamentPtbrFormFields\{PhoneNumber, Document, Cep};
 use Leandrocfe\FilamentPtbrFormFields\Enums\CepFieldMode;
 use Leandrocfe\FilamentPtbrFormFields\Providers\ViaCepProvider;
-use Leandrocfe\FilamentPtbrFormFields\Cep;
 
 class EmpresaResource extends Resource
 {
