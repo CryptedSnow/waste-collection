@@ -47,4 +47,9 @@ class LocalColeta extends Model
         return $this->belongsTo(Cliente::class, 'cliente_id');
     }
 
+    public function getDescricaoCompletaAttribute(): string
+    {
+        return "{$this->logradouro}, {$this->numero} ({$this->clientes?->nome})";
+    }
+
 }

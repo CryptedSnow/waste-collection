@@ -38,4 +38,11 @@ class Veiculo extends Model
         return $this->belongsTo(Empresa::class);
     }
 
+    public function getDescricaoCompletaAttribute(): string
+    {
+        $placa = $this->placa_veiculo ? "Placa {$this->placa_veiculo}" : 'Sem placa';
+
+        return "{$this->modelo} ({$placa})";
+    }
+
 }

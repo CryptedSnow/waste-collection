@@ -90,11 +90,11 @@ class Coleta extends Model
     {
         return LogOptions::defaults()
         ->logOnly([
-            'local_coleta_id',
-            'tipo_residuo_id',
-            'motorista_id',
-            'veiculo_id',
-            'deposito_residuo_id',
+            'localColetas.descricao_completa',
+            'tipoResiduos.descricao',
+            'motoristas.nome',
+            'veiculos.descricao_completa',
+            'depositoResiduos.nome',
             'valor_diaria',
             'dias_diaria',
             'data_coleta',
@@ -121,8 +121,10 @@ class Coleta extends Model
     public function beforeActivityLogged(Activity $activity, string $eventName): void
     {
         $activity->properties = collect($activity->properties)->merge([
-            'empresa_id' => $this->empresa_id,
-            'empresa' => $this->empresa?->nome,
+            'empresa' => $this->empresa
+                ? "{$this->empresa->nome} (ID: {$this->empresa->id})"
+                : null,
         ]);
     }
+
 }
