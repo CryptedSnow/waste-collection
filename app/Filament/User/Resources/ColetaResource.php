@@ -263,7 +263,11 @@ class ColetaResource extends Resource
                     ->dateTime('H:i A'),
                 TextColumn::make('data_fim_coleta')
                     ->label('Término de coleta')
-                    ->html(),
+                    ->state(fn ($record) => $record->data_coleta && $record->dias_diaria
+                        ? Carbon::parse($record->data_coleta)->addDays((int) $record->dias_diaria)
+                        : null)
+                    ->date('d/m/Y')
+                    ->placeholder('-'),
                 TextColumn::make('valor_coleta')
                     ->label('Valor da coleta')
                     ->money('BRL'),
